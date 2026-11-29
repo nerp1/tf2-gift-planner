@@ -27,4 +27,7 @@ replay_pid*
 #outfiles
 out/
 
-APITest.java
+# Private configuration
+config/steam.properties
+
+SteamApiHandler.java

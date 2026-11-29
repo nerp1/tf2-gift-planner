@@ -7,7 +7,6 @@ public class Hat extends Item {
     public Hat(String name, double price, int[] classIds, String type, int itemId, String quality) {
         super(name, price, classIds, itemId, quality);
         this.type = type;
-         // Don't use main, database unfinished.
     }
 
     public Hat(String name, double price, int[] classIds, String type, int itemId, String quality, String url) {

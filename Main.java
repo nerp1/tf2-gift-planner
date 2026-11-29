@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 void main() {
-        int userClassId;
+        int userClassId = -1;
         int budget;     //in keys
         boolean confirmed;
 
@@ -23,6 +23,37 @@ void main() {
             FAQ();
         }
 
+
+            System.out.println("If you would like access a specific person's most played class " +
+                    "instead of manually choosing a class, please input their steamID. (steamid64 or vanityURL only)");
+
+    boolean foundClass = false;
+
+    String responseToID = input.nextLine();
+    if (!responseToID.isBlank()) {
+            SteamApiHandler x = new SteamApiHandler();
+            String userClassFromSteam = x.MostPlayedClass(responseToID);
+            if (userClassFromSteam != null) {
+                switch (userClassFromSteam) {
+                    case "scout" -> userClassId = 0;
+                    case "soldier" -> userClassId = 1;
+                    case "pyro"  -> userClassId = 2;
+                    case "demoman"-> userClassId = 3;
+                    case "heavy"-> userClassId = 4;
+                    case "engineer" -> userClassId = 5;
+                    case "medic"  -> userClassId = 6;
+                    case "sniper"  -> userClassId = 7;
+                    case "spy" -> userClassId = 8;
+                    default -> {
+                        userClassId = -1;
+                        System.out.println("Invalid class. Please enter a valid TF2 class.");
+                    }
+                }
+                foundClass = true;
+                System.out.printf("Found user's most played class: %s.\n", userClassFromSteam);
+            }
+        }
+    if (!foundClass) {
         do {
             System.out.println("What class are you planning a gift for?");
             String classType = input.next();
@@ -32,12 +63,12 @@ void main() {
             switch (classTypeLower) {
                 case "scout" -> userClassId = 0;
                 case "soldier" -> userClassId = 1;
-                case "pyro"  -> userClassId = 2;
+                case "pyro" -> userClassId = 2;
                 case "demoman", "demo" -> userClassId = 3;
                 case "heavy", "pootis" -> userClassId = 4;
                 case "engineer", "engi" -> userClassId = 5;
-                case "medic"  -> userClassId = 6;
-                case "sniper"  -> userClassId = 7;
+                case "medic" -> userClassId = 6;
+                case "sniper" -> userClassId = 7;
                 case "spy" -> userClassId = 8;
                 default -> {
                     userClassId = -1;
@@ -45,6 +76,7 @@ void main() {
                 }
             }
         } while (userClassId == -1);
+    }
 
 
 
