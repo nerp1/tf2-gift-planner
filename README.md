@@ -7,7 +7,7 @@ Based on budget, hat preference, class preference, it will find eligible items t
 ## Tech Stack
 - **Language:** Java
 - **Libraries:** Gson
-- **External tools:** TF WIKI (MediaWiki) API
+- **External tools:** TF WIKI (MediaWiki) API, Steam Web API, pricedb (TF2 live pricing API)
 
 ## Setup
 1. git clone https://github.com/nerp1/tf2-gift-planner
@@ -20,9 +20,9 @@ Based on budget, hat preference, class preference, it will find eligible items t
 
 ## Roadmap
 - [x] Multiple weapon qualities
-- [x] Item images
+- [x] Hat images
 - [x] Full Database
-- [ ] Live prices of items/keys
+- [x] Live prices of items/keys
 
 ## Author
 Nate, https://github.com/nerp1
