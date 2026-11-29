@@ -27,6 +27,7 @@ public class SteamApiHandler {
 
             }
         }
+
         if (WhiteSpaceExists) {
             return null;
         }
@@ -109,6 +110,7 @@ public class SteamApiHandler {
                     playtime[8] = stat.get("value").getAsInt();
                 }
             }
+
             int largestIndex = 0;
             for (int i = 0; i <playtime.length; i++) {
                 if (playtime[i] > playtime[largestIndex]) {
@@ -155,7 +157,8 @@ public class SteamApiHandler {
     }
 
     public String resolveVanityUrl(String userId) {
-        Properties p = new Properties();
+
+        Properties p = new Properties(); //Using properties because leaking your steam web api is bad.
 
         try (FileInputStream input = new FileInputStream("config/steam.properties")) {
             p.load(input);

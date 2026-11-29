@@ -1133,13 +1133,6 @@ public class ItemList {
         base.addHat("Toy Soldier",1.66, new int[]{1,7}, "unique", "cool", 30316);
     }
 
-
-
-
-
-
-
-
     public ArrayList<Item> load(int classId, String ItemType, int slotIndex, ItemBase base, String HatPref) {
 
         ArrayList<Item> list = new ArrayList<>();
@@ -1161,7 +1154,6 @@ public class ItemList {
                 }
             }
         }
-
 
         return list;
     }

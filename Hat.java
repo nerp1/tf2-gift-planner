@@ -1,8 +1,6 @@
 
 public class Hat extends Item {
-    private String type;
-
-
+    private final String type;
 
     public Hat(String name, double price, int[] classIds, String type, int itemId, String quality) {
         super(name, price, classIds, itemId, quality);
@@ -13,10 +11,6 @@ public class Hat extends Item {
         super(name, price, classIds, itemId, quality, url);
         this.type = type;
     }
-
-
-
-
 
     public String getType() {
         return type;

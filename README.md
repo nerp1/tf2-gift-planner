@@ -16,7 +16,7 @@ Based on budget, hat preference, class preference, it will find eligible items t
 `java -cp "out;lib/*" Main`  
 
 ## Steam Properties
-To access the automatic class detection, plase create a file named steam.properties inside the config/ directory. Add your Steam Web API key to the file as so:  
+To access the automatic class detection, please create a file named steam.properties inside the config/ directory. Add your Steam Web API key to the file as so:  
 `steam.api.key=YOUR_STEAM_API_KEY`.  
 **DO NOT COMMIT YOUR STEAM API KEY!!!**
 

@@ -2,8 +2,8 @@ import java.util.ArrayList;
 
 public class ItemBase {
 
-    private ArrayList<Hat> hats;
-    private ArrayList<Weapon> weapons;
+    private final ArrayList<Hat> hats;
+    private final ArrayList<Weapon> weapons;
 
     public ItemBase() {
         this.hats = new ArrayList<>();

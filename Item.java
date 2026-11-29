@@ -1,10 +1,10 @@
 
 public class Item {
-    private String name;
+    private final String name;
     private double price;
-    private int[] classIds; //0 = scout, 1 = soldier, etc
-    private int itemId;
-    private String quality;
+    private final int[] classIds; //0 = scout, 1 = soldier, etc
+    private final int itemId;
+    private final String quality;
     private String url;
 
 
@@ -16,7 +16,6 @@ public class Item {
         this.quality = quality;
         this.url = "empty";
     }
-
 
     public Item(String name, double price, int[] classIds, int itemId, String quality, String url) {
         this.name = name;
@@ -81,8 +80,6 @@ public class Item {
         this.url = ImageHandler.getWikiURLImage(this.getName());
     }
 
-
-
     public void setPrice(double price) {
         this.price = price;
     }
@@ -105,11 +102,9 @@ public class Item {
         return String.format("%d;%s", this.getItemId(),skuQuality);
     }
 
-
     public String getQualityAndName() {
         return this.getQuality() + " " + this.getName();
     }
-
 
     @Override
     public String toString() {

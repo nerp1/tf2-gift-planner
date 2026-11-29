@@ -6,7 +6,6 @@ void main() {
         boolean confirmed;
         double delta = 0.000001;
 
-
         String hatPref;
 
         String titleString = """
@@ -98,7 +97,7 @@ void main() {
     budgetCalculator b = new budgetCalculator(71);
     double currentBudgetInRef = b.keysToRef(budget);
 
-    System.out.println("Try to use live key price for budget conversion? (Y/Nd)");
+    System.out.println("Try to use live key price for budget conversion? (Y/N)");
     input.nextLine();
 
     while(true) {

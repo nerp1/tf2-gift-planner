@@ -14,16 +14,13 @@ public class ImageHandler {
     public static String getWikiURLImage (String name) {
         String newName = name.replace(" ", "_");
 
-        newName = switch (newName) { //Overrides for random url exceptions
+        newName = switch (newName) { //Overrides for random url exceptions.
             case "Buckaroo's_Hat" -> "Buckaroos_Hat";
             case "Doe-Boy" -> "Doe_Boy";
             case "Heer's_Helmet" -> "Heers_Helmet";
             case "Napoleon_Complex" -> "Napolean_Complex";
             default -> newName;
         };
-
-        //System.out.println(newName);
-
 
         String url = "https://wiki.teamfortress.com/w/api.php"
                 + String.format("?action=query&titles=File:%s.png&prop=imageinfo&iiprop=url&format=json", newName);
@@ -53,14 +50,6 @@ public class ImageHandler {
 
             return image.get("url").getAsString();
 
-
-
-
-
-
-
-
-
         } catch (IOException e) {
             System.out.println("Unable to connect to the TF2 Wiki.");
             return null;
@@ -71,6 +60,7 @@ public class ImageHandler {
             return null;
         }
     }
+
     public static void OpenImage(String url) {
         try {
             if (!Desktop.isDesktopSupported()) {
