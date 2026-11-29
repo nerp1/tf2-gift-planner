@@ -178,6 +178,7 @@ void main() {
 
     input.nextLine();
 
+
     confirmed = false;
 
     while (!confirmed) {
@@ -208,6 +209,7 @@ void main() {
     System.out.println("Pick a melee weapon. Press enter to continue.");
 
     input.nextLine();
+    confirmed = false;
 
     while (!confirmed) {
         MeleeWeaponChoice = Choose(MeleeWeaponList,currentBudgetInRef);
