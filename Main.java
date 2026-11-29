@@ -4,13 +4,14 @@ void main() {
         int userClassId = -1;
         int budget;     //in keys
         boolean confirmed;
+        double delta = 0.000001;
+
 
         String hatPref;
 
         String titleString = """
                 TF2 Gift Planner :D
                 ----------------------------\s""";
-
 
         Scanner input = new Scanner(System.in);
         System.out.println(titleString);
@@ -22,18 +23,19 @@ void main() {
         if (faqChoice.equalsIgnoreCase("faq")) {
             FAQ();
         }
-
-
-            System.out.println("If you would like access a specific person's most played class " +
-                    "instead of manually choosing a class, please input their steamID. (steamid64 or vanityURL only)");
+        System.out.println("If you would like access a specific person's most played class " +
+                "instead of manually choosing a class, please input their steamID. (steamid64 or vanityURL only)");
 
     boolean foundClass = false;
 
     String responseToID = input.nextLine();
+
     if (!responseToID.isBlank()) {
             SteamApiHandler x = new SteamApiHandler();
             String userClassFromSteam = x.MostPlayedClass(responseToID);
+
             if (userClassFromSteam != null) {
+                foundClass = true;
                 switch (userClassFromSteam) {
                     case "scout" -> userClassId = 0;
                     case "soldier" -> userClassId = 1;
@@ -45,14 +47,17 @@ void main() {
                     case "sniper"  -> userClassId = 7;
                     case "spy" -> userClassId = 8;
                     default -> {
-                        userClassId = -1;
-                        System.out.println("Invalid class. Please enter a valid TF2 class.");
+                        System.out.println("Unable to find statistics for this user.");
+                        foundClass = false;
                     }
                 }
-                foundClass = true;
-                System.out.printf("Found user's most played class: %s.\n", userClassFromSteam);
+                if (foundClass) {
+                    System.out.printf("Found user's most played class: %s.\n", userClassFromSteam);
+                }
+
             }
         }
+
     if (!foundClass) {
         do {
             System.out.println("What class are you planning a gift for?");
@@ -70,15 +75,10 @@ void main() {
                 case "medic" -> userClassId = 6;
                 case "sniper" -> userClassId = 7;
                 case "spy" -> userClassId = 8;
-                default -> {
-                    userClassId = -1;
-                    System.out.println("Invalid class. Please enter a valid TF2 class.");
-                }
+                default -> System.out.println("Invalid class. Please enter a valid TF2 class.");
             }
         } while (userClassId == -1);
     }
-
-
 
         while (true) {
             System.out.println("What is the budget for this gift? (min. 1 key)");
@@ -95,13 +95,25 @@ void main() {
             System.out.println("Invalid budget. Please enter an integer of at least 1.");
         }
 
-
-
-    budgetCalculator b = new budgetCalculator(63.22);
+    budgetCalculator b = new budgetCalculator(71);
     double currentBudgetInRef = b.keysToRef(budget);
 
+    System.out.println("Try to use live key price for budget conversion? (Y/Nd)");
+    input.nextLine();
 
-
+    while(true) {
+        String choice = input.nextLine();
+        if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+            b.setKeyPrice(b.pullKeyPrice());
+            currentBudgetInRef = b.keysToRef(budget);
+            break;
+        } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+            break;
+        } else {
+            System.out.println("Invalid input. Please enter a valid input.");
+        }
+    }
+    System.out.printf("Budget in refined metal is: %.2f%n",currentBudgetInRef);
 
     do {
         System.out.println("What type of hat do you want for this gift? Cute/Silly, Cool or Both?");
@@ -122,13 +134,11 @@ void main() {
         }
     } while (hatPref.equals("invalid"));
 
-    // Variables all set: first part: check for weapons. Which means CREATE weapons.
     System.out.println("Loading database...");
 
     ItemList List = new ItemList();
     ItemBase Base = new ItemBase();
     List.createFullItemBase(Base);
-
 
     ArrayList<Item> PrimaryWeaponList = List.load(userClassId, "Weapon", 0, Base, null);
     ArrayList<Item> SecondaryWeaponList = List.load(userClassId, "Weapon", 1, Base,null);
@@ -141,7 +151,6 @@ void main() {
     Item MeleeWeaponChoice = blank;
     Item SpecialWeaponChoice = blank;
     Item HatChoice = blank;
-
 
     System.out.println("Pick a primary weapon. Press enter to continue.");
 
@@ -156,6 +165,27 @@ void main() {
             break;
         }
         while (true) {
+            if (PrimaryWeaponChoice.getPrice() > 71) {
+                System.out.println("Would you like to try to use the live price for this item?");
+                while (true) {
+                    String choice = input.nextLine();
+                    if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+                        double newPrice = b.findApiPrice(PrimaryWeaponChoice);
+                        if (newPrice < delta) {
+                            break;
+                        }
+                        PrimaryWeaponChoice.setPrice(newPrice);
+                        System.out.printf("Successfully updated price! New price is %.2f%n",
+                                PrimaryWeaponChoice.getPrice());
+
+                        break;
+                    } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid input. Please enter a valid input.");
+                    }
+                }
+            }
             System.out.printf("Confirm: Is \"%s\" your choice? This would leave you with %.2f refined left.(Y/N)%n",
                     PrimaryWeaponChoice.getQualityAndName(), currentBudgetInRef - PrimaryWeaponChoice.getPrice());
 
@@ -178,7 +208,6 @@ void main() {
 
     input.nextLine();
 
-
     confirmed = false;
 
     while (!confirmed) {
@@ -188,6 +217,27 @@ void main() {
             break;
         }
         while (true) {
+            if (SecondaryWeaponChoice.getPrice() > 71) {
+                System.out.println("Would you like to try to use the live price for this item?");
+                while (true) {
+                    String choice = input.nextLine();
+                    if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+                        double newPrice = b.findApiPrice(SecondaryWeaponChoice);
+                        if (newPrice < delta) {
+                            break;
+                        }
+                        SecondaryWeaponChoice.setPrice(newPrice);
+                        System.out.printf("Successfully updated price! New price is %.2f%n",
+                                SecondaryWeaponChoice.getPrice());
+
+                        break;
+                    } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid input. Please enter a valid input.");
+                    }
+                }
+            }
             System.out.printf("Confirm: Is \"%s\" your choice? This would leave you with %.2f refined left.(Y/N)%n",
                     SecondaryWeaponChoice.getQualityAndName(), currentBudgetInRef - SecondaryWeaponChoice.getPrice());
 
@@ -218,6 +268,27 @@ void main() {
             break;
         }
         while (true) {
+            if (MeleeWeaponChoice.getPrice() > 71) {
+                System.out.println("Would you like to try to use the live price for this item?");
+                while (true) {
+                    String choice = input.nextLine();
+                    if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+                        double newPrice = b.findApiPrice(MeleeWeaponChoice);
+                        if (newPrice < delta) {
+                            break;
+                        }
+                        MeleeWeaponChoice.setPrice(newPrice);
+                        System.out.printf("Successfully updated price! New price is %.2f%n",
+                                MeleeWeaponChoice.getPrice());
+
+                        break;
+                    } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid input. Please enter a valid input.");
+                    }
+                }
+            }
             System.out.printf("Confirm: Is \"%s\" your choice? This would leave you with %.2f refined left.(Y/N)%n",
                     MeleeWeaponChoice.getQualityAndName(), currentBudgetInRef - MeleeWeaponChoice.getPrice());
 
@@ -251,6 +322,27 @@ void main() {
                 break;
             }
             while (true) {
+                if (SpecialWeaponChoice.getPrice() > 71) {
+                    System.out.println("Would you like to try to use the live price for this item?");
+                    while (true) {
+                        String choice = input.nextLine();
+                        if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+                            double newPrice = b.findApiPrice(SpecialWeaponChoice);
+                            if (newPrice < delta) {
+                                break;
+                            }
+                            SpecialWeaponChoice.setPrice(newPrice);
+                            System.out.printf("Successfully updated price! New price is %.2f%n",
+                                    SpecialWeaponChoice.getPrice());
+
+                            break;
+                        } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+                            break;
+                        } else {
+                            System.out.println("Invalid input. Please enter a valid input.");
+                        }
+                    }
+                }
                 System.out.printf("Confirm: Is \"%s\" your choice? This would leave you with %.2f refined left.(Y/N)%n",
                         SpecialWeaponChoice.getQualityAndName(), currentBudgetInRef - SpecialWeaponChoice.getPrice());
 
@@ -282,6 +374,27 @@ void main() {
         }
 
         while (true) {
+            if (HatChoice.getPrice() > 71) {
+                System.out.println("Would you like to try to use the live price for this item?");
+                while (true) {
+                    String choice = input.nextLine();
+                    if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
+                        double newPrice = b.findApiPrice(HatChoice);
+                        if (newPrice < delta) {
+                            break;
+                        }
+                        HatChoice.setPrice(newPrice);
+                        System.out.printf("Successfully updated price! New price is %.2f%n",
+                                HatChoice.getPrice());
+
+                        break;
+                    } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid input. Please enter a valid input.");
+                    }
+                }
+            }
             System.out.printf("Confirm: Is \"%s\" your choice? This would leave you with %.2f refined left. " +
                             "Type \"show\" to show a picture of this hat inside your browser. (Y/N)%n",
                     HatChoice.getQualityAndName(), currentBudgetInRef - HatChoice.getPrice());
@@ -303,7 +416,6 @@ void main() {
     }
     currentBudgetInRef -= HatChoice.getPrice();
 
-
     System.out.println("Your final gift!!!");
 
     System.out.println(PrimaryWeaponChoice);
@@ -315,10 +427,6 @@ void main() {
     System.out.println(HatChoice);
 
     System.out.printf("You have %.2f ref left!%n", currentBudgetInRef);
-
-
-
-
 
 
 }

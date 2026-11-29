@@ -12,7 +12,6 @@ import java.io.FileInputStream;
 
 public class SteamApiHandler {
 
-
     public String MostPlayedClass(String userId) {
         boolean vanity = false;
         boolean WhiteSpaceExists = false;
@@ -31,9 +30,6 @@ public class SteamApiHandler {
         if (WhiteSpaceExists) {
             return null;
         }
-
-
-
 
         if (vanity) {
             userId = this.resolveVanityUrl(userId);
@@ -55,6 +51,7 @@ public class SteamApiHandler {
 
 
         String url = String.format("https://api.steampowered.com/ISteamUserStats/GetUserStatsForGame/v2/?key=%s&steamid=%s&appid=440", apiKey, userId);
+
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .timeout(Duration.ofSeconds(10))
@@ -191,9 +188,8 @@ public class SteamApiHandler {
             if (resultt != 1) {
                 return "null";
             }
-            String steamidr = res.get("steamid").getAsString();
 
-            return steamidr;
+            return res.get("steamid").getAsString();
 
         }  catch (IOException e) {
             System.out.println("Unable to connect to the Steam API");

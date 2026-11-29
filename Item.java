@@ -87,9 +87,22 @@ public class Item {
         this.price = price;
     }
 
-    public String getSKU(Item item) {
-        //tbd...
-        return null;
+    public String getSKU() {
+        String skuQuality = switch (this.getQuality()) {
+            case "Normal" -> "0";
+            case "Genuine" -> "1";
+            case "Vintage" -> "3";
+            case "Unusual" -> "5";
+            case "Strange " -> "11";
+            case "Strange Australium" -> "11;australium";
+            case "Haunted " -> "13";
+            case "Collector's" -> "14";
+            default -> "ERROR";
+        };
+        if (skuQuality.equals("ERROR")) {
+            return null;
+        }
+        return String.format("%d;%s", this.getItemId(),skuQuality);
     }
 
 
