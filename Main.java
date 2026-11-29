@@ -104,7 +104,12 @@ void main() {
     while(true) {
         String choice = input.nextLine();
         if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
-            b.setKeyPrice(b.pullKeyPrice());
+            double tempKeyPrice = b.pullKeyPrice();
+            if (tempKeyPrice < delta) {
+                break;
+            } else {
+                b.setKeyPrice(tempKeyPrice);
+            }
             currentBudgetInRef = b.keysToRef(budget);
             break;
         } else if (choice.equalsIgnoreCase("n") || choice.equalsIgnoreCase("no")) {

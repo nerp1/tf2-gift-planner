@@ -45,6 +45,7 @@ public class SteamApiHandler {
             properties.load(input);
         } catch (IOException e) {
             System.out.print("Failed to load steam.properties");
+            return null;
         }
 
         String apiKey = properties.getProperty("steam.api.key");

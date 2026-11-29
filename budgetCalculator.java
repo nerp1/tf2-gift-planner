@@ -81,7 +81,11 @@ public class budgetCalculator {
             JsonObject sell = root.getAsJsonObject("sell");
             int keyAMT = sell.get("keys").getAsInt();
             double ref = sell.get("metal").getAsDouble();
-            return (keyAMT * this.pullKeyPrice()) + (ref);
+            double tempKeyPrice = this.pullKeyPrice();
+            if (tempKeyPrice < 0.0000001) {
+                tempKeyPrice = 71;
+            }
+            return (keyAMT * tempKeyPrice) + (ref);
 
 
 

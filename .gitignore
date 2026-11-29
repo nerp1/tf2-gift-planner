@@ -30,4 +30,3 @@ out/
 # Private configuration
 config/steam.properties
 
-SteamApiHandler.java

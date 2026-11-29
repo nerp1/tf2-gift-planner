@@ -24,7 +24,7 @@ public class Item {
         this.classIds = classIds;
         this.itemId = itemId;
         this.quality = quality;
-
+        this.url = url;
     }
 
     public Item(String name) {
