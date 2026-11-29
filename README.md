@@ -5,24 +5,28 @@ This program plans a TF2 gift given a budget. I made this project because giving
 Based on budget, hat preference, class preference, it will find eligible items to plan a gift of TF2 items.
 
 ## Tech Stack
-- **Language:** Java
+- **Language:** Java 25
 - **Libraries:** Gson
-- **External tools:** TF WIKI (MediaWiki) API, Steam Web API, pricedb (TF2 live pricing API)
+- **External APIS:** TF WIKI (MediaWiki) API, Steam Web API, pricedb (TF2 live pricing API)
 
 ## Setup
-1. git clone https://github.com/nerp1/tf2-gift-planner
-2. cd tf2-gift-planner
-3. javac Main.java
+`git clone https://github.com/nerp1/tf2-gift-planner`  
+`cd tf2-gift-planner`  
+`javac -cp "lib/*" -d out *.java 4.`    
+`java -cp "out;lib/*" Main`  
 
-## Usage
-1. Java Main
-2. Answer the questions
+## Steam Properties
+To access the automatic class detection, plase create a file named steam.properties inside the config/ directory. Add your Steam Web API key to the file as so:  
+`steam.api.key=YOUR_STEAM_API_KEY`.  
+**DO NOT COMMIT YOUR STEAM API KEY!!!**
 
 ## Roadmap
 - [x] Multiple weapon qualities
 - [x] Hat images
 - [x] Full Database
 - [x] Live prices of items/keys
+- [ ] Add sorting
+- [ ] Add warpaints/strange hats/more to the database
 
 ## Author
 Nate, https://github.com/nerp1
