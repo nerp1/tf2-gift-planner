@@ -40,6 +40,7 @@ public class SteamApiHandler {
         }
 
         int[] playtime = new int[9];
+
         Properties properties = new Properties();
 
         try (FileInputStream input = new FileInputStream("config/steam.properties")) {
@@ -163,7 +164,7 @@ public class SteamApiHandler {
         try (FileInputStream input = new FileInputStream("config/steam.properties")) {
             p.load(input);
         } catch (IOException e) {
-            System.out.print("Failed to load steam.properties");
+            System.out.println("Failed to load steam.properties");
         }
 
         String apiKey = p.getProperty("steam.api.key");
