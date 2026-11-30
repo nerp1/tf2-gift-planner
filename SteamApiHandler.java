@@ -45,7 +45,7 @@ public class SteamApiHandler {
         try (FileInputStream input = new FileInputStream("config/steam.properties")) {
             properties.load(input);
         } catch (IOException e) {
-            System.out.print("Failed to load steam.properties");
+            System.out.println("Failed to load steam.properties");
             return null;
         }
 

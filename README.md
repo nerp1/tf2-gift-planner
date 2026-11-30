@@ -12,7 +12,7 @@ Based on budget, hat preference, class preference, it will find eligible items t
 ## Setup
 `git clone https://github.com/nerp1/tf2-gift-planner`  
 `cd tf2-gift-planner`  
-`javac -cp "lib/*" -d out *.java 4.`    
+`javac -cp "lib/*" -d out *.java`    
 `java -cp "out;lib/*" Main`  
 
 ## Steam Properties

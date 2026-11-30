@@ -105,8 +105,10 @@ void main() {
         if (choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")) {
             double tempKeyPrice = b.pullKeyPrice();
             if (tempKeyPrice < delta) {
+                System.out.println("Unable to pull live key price. Falling back on offline price.");
                 break;
             } else {
+                System.out.print("Successfully pulled key price from API. ");
                 b.setKeyPrice(tempKeyPrice);
             }
             currentBudgetInRef = b.keysToRef(budget);
