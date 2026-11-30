@@ -1,3 +1,7 @@
+#Video Overview
+[![youtube thumbnail, a desktop with an image.](https://img.youtube.com/vi/amc8QlyxeJk/0.jpg)](https://www.youtube.com/watch?v=amc8QlyxeJk)
+
+
 # TF2 Gift Planner
 This program plans a TF2 gift given a budget. I made this project because giving people TF2 items as a gift is a very inconvenient process, having to check multiple items and their prices, what weapons to choose, etc. So I made this to make the process easier. I think that rewarding my friends for playing my favorite video game by giving them virtual items is a great thing. :D.
 
